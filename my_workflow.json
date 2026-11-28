@@ -4,7 +4,9 @@
       "id": "schedule",
       "name": "Schedule Trigger",
       "type": "n8n-nodes-base.scheduleTrigger",
-      "parameters": { "rule": "every 12 hours" }
+      "parameters": {
+        "rule": "every 12 hours"
+      }
     },
     {
       "id": "httpRequest",
@@ -13,7 +15,7 @@
       "parameters": {
         "url": "https://newsapi.org/v2/top-headlines",
         "queryParameters": {
-          "apiKey": "1dd6d387cc20466ab1a8f94dd965d1f4",
+          "apiKey": "REPLACE_WITH_NEWSAPI_API_KEY",
           "category": "technology,business,sports",
           "language": "en"
         }
@@ -26,9 +28,18 @@
       "parameters": {
         "propertyName": "category",
         "rules": [
-          { "value": "technology", "output": 1 },
-          { "value": "business", "output": 1 },
-          { "value": "sports", "output": 2 }
+          {
+            "value": "technology",
+            "output": 1
+          },
+          {
+            "value": "business",
+            "output": 1
+          },
+          {
+            "value": "sports",
+            "output": 2
+          }
         ]
       }
     },
@@ -39,10 +50,17 @@
       "parameters": {
         "conditions": {
           "boolean": [
-            { "value1": "{{ $json.urlToImage }}", "operation": "notEmpty" }
+            {
+              "value1": "{{ $json.urlToImage }}",
+              "operation": "notEmpty"
+            }
           ],
           "string": [
-            { "value1": "{{ $json.source.name }}", "operation": "notEqual", "value2": "Unknown" }
+            {
+              "value1": "{{ $json.source.name }}",
+              "operation": "notEqual",
+              "value2": "Unknown"
+            }
           ]
         }
       }
@@ -88,7 +106,7 @@
       "name": "Send Telegram Message",
       "type": "n8n-nodes-base.telegram",
       "parameters": {
-        "chatId": "8795620161:AAGctBlkyr3JGK_L95NkVjkP7Np9nuTu4wE",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "{{ $json.output }}"
       }
     },
@@ -100,7 +118,9 @@
         "url": "https://api.twitter.com/2/tweets",
         "method": "POST",
         "authentication": "oAuth2",
-        "bodyParameters": { "text": "{{ $json.output }}" }
+        "bodyParameters": {
+          "text": "{{ $json.output }}"
+        }
       }
     },
     {
@@ -111,7 +131,9 @@
         "url": "https://graph.facebook.com/YOUR_PAGE_ID/feed",
         "method": "POST",
         "authentication": "oAuth2",
-        "bodyParameters": { "message": "{{ $json.output }}" }
+        "bodyParameters": {
+          "message": "{{ $json.output }}"
+        }
       }
     },
     {
@@ -147,13 +169,68 @@
     }
   ],
   "connections": {
-    "schedule": { "main": [["httpRequest"]] },
-    "httpRequest": { "main": [["priorityFilter"]] },
-    "priorityFilter": { "main": [["filter"]] },
-    "filter": { "main": [["aiAgentTelegram","aiAgentTwitter","aiAgentFacebook","aiAgentInstagram"]] },
-    "aiAgentTelegram": { "main": [["telegram","sheet"]] },
-    "aiAgentTwitter": { "main": [["twitter","sheet"]] },
-    "aiAgentFacebook": { "main": [["facebook","sheet"]] },
-    "aiAgentInstagram": { "main": [["instagram","sheet"]] }
+    "schedule": {
+      "main": [
+        [
+          "httpRequest"
+        ]
+      ]
+    },
+    "httpRequest": {
+      "main": [
+        [
+          "priorityFilter"
+        ]
+      ]
+    },
+    "priorityFilter": {
+      "main": [
+        [
+          "filter"
+        ]
+      ]
+    },
+    "filter": {
+      "main": [
+        [
+          "aiAgentTelegram",
+          "aiAgentTwitter",
+          "aiAgentFacebook",
+          "aiAgentInstagram"
+        ]
+      ]
+    },
+    "aiAgentTelegram": {
+      "main": [
+        [
+          "telegram",
+          "sheet"
+        ]
+      ]
+    },
+    "aiAgentTwitter": {
+      "main": [
+        [
+          "twitter",
+          "sheet"
+        ]
+      ]
+    },
+    "aiAgentFacebook": {
+      "main": [
+        [
+          "facebook",
+          "sheet"
+        ]
+      ]
+    },
+    "aiAgentInstagram": {
+      "main": [
+        [
+          "instagram",
+          "sheet"
+        ]
+      ]
+    }
   }
 }
